@@ -100,6 +100,62 @@ class TestRospyRclpyCompat(unittest.TestCase):
                 self.node, 'test_pubsub_300', String, lambda msg: None, 300)
             self.assertEqual(sub300.impl.queue_size, 300)
 
+    @unittest.skipIf(ROS_VERSION != 2, 'the arguments of ROS1 on ROS2')
+    def test_message_filters_subscriber_of_ros1(self):
+        import message_filters
+        received = []
+        with ros_compat.default_node(self.node):
+            sub = message_filters.Subscriber(
+                '/compat_test/test_message_filters', String, queue_size=1)
+        self.assertIs(sub.node, self.node)
+        sub.registerCallback(lambda msg: received.append(msg.data))
+        pub = ros_compat.create_publisher(
+            self.node, '/compat_test/test_message_filters', String)
+        self.assertTrue(wait_until(lambda: pub.get_subscription_count() > 0))
+        for _ in range(10):
+            pub.publish(String(data='hello'))
+            if wait_until(lambda: received, timeout=0.5):
+                break
+        self.assertEqual(received[0], 'hello')
+        sub.unregister()
+        self.assertTrue(wait_until(lambda: pub.get_subscription_count() == 0))
+        # the arguments of ROS2 as before
+        sub2 = message_filters.Subscriber(
+            self.node, String, '/compat_test/test_message_filters')
+        self.assertIs(sub2.node, self.node)
+        sub2.unregister()
+        # no default node
+        with ros_compat.default_node(None):
+            with self.assertRaises(RuntimeError):
+                message_filters.Subscriber('/compat_test/x', String)
+
+    @unittest.skipIf(ROS_VERSION != 2, 'the default node of ROS2')
+    def test_default_node_per_thread(self):
+        # default_node() of a thread does not change the default node of
+        # another, and the blocks restore the ones outside them
+        other = object()
+        entered, leave = threading.Event(), threading.Event()
+        seen = []
+
+        def other_thread():
+            with ros_compat.default_node(other):
+                entered.set()
+                leave.wait(5)
+                seen.append(ros_compat.get_default_node())
+
+        thread = threading.Thread(target=other_thread)
+        with ros_compat.default_node(self.node):
+            thread.start()
+            self.assertTrue(entered.wait(5))
+            self.assertIs(ros_compat.get_default_node(), self.node)
+            with ros_compat.default_node(None):
+                self.assertIsNone(ros_compat.get_default_node())
+            self.assertIs(ros_compat.get_default_node(), self.node)
+            leave.set()
+            thread.join(5)
+        self.assertEqual(seen, [other])
+        self.assertIs(ros_compat.get_default_node(), ros_compat._default_node)
+
     def test_log_once_and_throttle_per_call_site(self):
         logged = []
         orig = ros_compat.loginfo
