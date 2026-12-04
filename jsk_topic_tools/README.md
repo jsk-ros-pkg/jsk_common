@@ -4,8 +4,6 @@ Utilities to relay, throttle, filter, buffer and inspect ROS topics.
 The package provides nodes, nodelets and scripts, and base classes for writing nodes that subscribe to their inputs
 only while their outputs are subscribed.
 
-Each tool has a page in [doc/jsk_topic_tools](../doc/jsk_topic_tools/index.rst) with its usage, topics, parameters and samples.
-
 ## Nodes and scripts
 
 ### topic_buffer_server / topic_buffer_client (ROS 1)
@@ -177,3 +175,5 @@ The package builds for both ROS 1 (catkin) and ROS 2 (ament_cmake); `CMakeLists.
 | Launch files in `launch/` and `sample/` | yes | - |
 
 There are no ROS 2 launch files; run the ROS 2 executables with `ros2 run jsk_topic_tools <exe>`.
+
+The ROS 2 support is in progress. Feel free to open an issue or a pull request for a tool you need on ROS 2.
