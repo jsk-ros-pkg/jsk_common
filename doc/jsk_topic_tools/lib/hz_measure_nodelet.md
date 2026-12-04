@@ -12,8 +12,8 @@ If the rate is lower than `~warning_hz`, the diagnostics are at the `ERROR` leve
 It runs as a nodelet, `jsk_topic_tools/HzMeasure`, or as a standalone executable, `hz_measure`.
 
 ```bash
-rosrun jsk_topic_tools hz_measure ~input:=/camera/image_raw _warning_hz:=10
-rosrun nodelet nodelet load jsk_topic_tools/HzMeasure <manager> ~input:=/camera/image_raw _warning_hz:=10
+rosrun jsk_topic_tools hz_measure ~input:=/camera/image_raw _measure_time:=1.0 _warning_hz:=10
+rosrun nodelet nodelet load jsk_topic_tools/HzMeasure <manager> ~input:=/camera/image_raw _measure_time:=1.0 _warning_hz:=10
 ```
 
 ## Subscribed Topics
@@ -27,7 +27,9 @@ rosrun nodelet nodelet load jsk_topic_tools/HzMeasure <manager> ~input:=/camera/
 
 ## Parameters
 
-* `~measure_time` (`double`, default: `1.0`): computes the rate from the number of messages in this time [s].
-* `~message_num` (`int`, default: `-1`): if positive, computes the rate from the arrival times of this number of messages instead.
+One of `~measure_time` and `~message_num` is required; if both are set, `~measure_time` is used.
+
+* `~measure_time` (`double`): computes the rate from the number of messages in this time [s].
+* `~message_num` (`int`): computes the rate from the arrival times of this number of messages.
 * `~warning_hz` (`double`, default: `-1`): the rate below which the diagnostics fail.
 * `~use_warn` (`bool`, default: `false`): reports the failure at the `WARN` level instead of `ERROR`.
