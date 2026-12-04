@@ -65,7 +65,7 @@ The client calls `/list` and `/update` of the server; remap them to `<server_nam
   With `~use_service: true`, the next update by the service stops the periodic publishing of the server;
   to publish only periodically, set `~update_rate: -1` and `~fixed_rate`.
 * `~use_service` (`bool`, default: `true`): requests the updates by the `/update` service; if `false`, by the `/update` topic.
-* `~latched` (`bool`): advertises `<topic>_buffered` as latched. Set it explicitly: if it is not set, its value is undefined.
+* `~latched` (`bool`, default: `false`): advertises `<topic>_buffered` as latched.
 
 ## Sample
 
