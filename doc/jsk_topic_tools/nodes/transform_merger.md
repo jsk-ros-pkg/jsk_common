@@ -4,8 +4,9 @@ Supports: ROS 1, ROS 2
 
 ## Description
 
-Keeps the latest transform of each child frame from `/tf` and publishes them together at a low rate,
-to reduce the traffic of `/tf` to a remote PC (see [topic_buffer](topic_buffer.md)).
+Publishes the transforms of `/tf` together at a low rate, to reduce the traffic of `/tf` to a remote PC (see [topic_buffer](topic_buffer.md)).
+Each message has the latest transform of each child frame received since the previous one;
+a frame published more slowly than `~loop_hz` is missing from some of the messages.
 
 ## Usage
 
