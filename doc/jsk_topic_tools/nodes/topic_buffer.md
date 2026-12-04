@@ -57,9 +57,14 @@ The client calls `/list` and `/update` of the server; remap them to `<server_nam
 * `~topics` (list of `string`, optional): topics to buffer. If not set, the client asks `/list` of the server.
 * `~update_rate` (`double`, default: `10.0`): requests the updates of all the topics at this period; negative to disable.
 * `~fixed_rate` (`double`, optional): republishes `<topic>_buffered` at this period. If not set, at the input rate reported by the server.
+  With `~use_service: true`, each update by the service replaces this period with the rate reported by the server;
+  to keep it, set `~update_rate: -1` or `~use_service: false`.
 * `~periodic_rate` (`double`, optional): asks the server, by the `/update` service, to publish `<topic>_update` at this period.
+  It must be longer than the period of the input estimated by the server.
+  With `~use_service: true`, the next update by the service stops the periodic publishing of the server;
+  to publish only periodically, set `~update_rate: -1` and `~fixed_rate`.
 * `~use_service` (`bool`, default: `true`): requests the updates by the `/update` service; if `false`, by the `/update` topic.
-* `~latched` (`bool`, default: `false`): advertises `<topic>_buffered` as latched.
+* `~latched` (`bool`): advertises `<topic>_buffered` as latched. Set it explicitly: if it is not set, its value is undefined.
 
 ## Sample
 
