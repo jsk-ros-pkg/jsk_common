@@ -7,6 +7,7 @@ Supports: ROS 1
 ## Description
 
 Like `topic_tools/throttle`, but subscribes the input only while the throttled topic is subscribed.
+It subscribes the input once at the start, to know its type.
 See also [ConstantRateThrottle](constant_rate_throttle_nodelet.md).
 
 ## Usage
@@ -28,7 +29,7 @@ rosrun nodelet nodelet load jsk_topic_tools/LightweightThrottle <manager> ~input
 
 ## Parameters
 
-* `~update_rate` (`double`, default: `1.0`): publishing rate [Hz]. It is read only at the start.
+* `~update_rate` (`double`, default: `1.0`): publishing rate [Hz]. It can be changed by `dynamic_reconfigure`.
 
 ## Sample
 

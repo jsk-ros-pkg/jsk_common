@@ -28,7 +28,8 @@ rosrun nodelet nodelet load jsk_topic_tools/ConstantRateThrottle <manager> ~inpu
 
 ## Parameters
 
-* `~update_rate` (`double`, default: `1.0`): publishing rate [Hz]. It is read only at the start.
+* `~update_rate` (`double`, default: `1.0`): publishing rate [Hz]. It can be changed by `dynamic_reconfigure`.
+* `~duration_message_valid` (`double`, default: `1.0`): does not publish the buffered message older than this [s].
 
 ## Sample
 
