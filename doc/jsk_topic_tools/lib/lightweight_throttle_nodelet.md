@@ -1,25 +1,35 @@
-# lightweight_throttle_nodelet
+# LightweightThrottle
+
+Supports: ROS 1
 
 ![images/lightweight_throttle_nodelet_diagram.svg](images/lightweight_throttle_nodelet_diagram.svg)
 
 ## Description
 
-This nodelet provides function like  `rosrun topic_tools throttle messages`, but subscribes high rate topic only when throttled topic is subscribed by more than equal one subscriber.
+Like `topic_tools/throttle`, but subscribes the input only while the throttled topic is subscribed.
+See also [ConstantRateThrottle](constant_rate_throttle_nodelet.md).
 
-The rate of throttled message is configurable by passing `~update rate` parameter on launching this nodelet.
+## Usage
 
-## Subscribing Topic
-- `~input` (`AnyMsg`):
+It runs as a nodelet, `jsk_topic_tools/LightweightThrottle`, or as a standalone executable, `lightweight_throttle`.
 
-  Input topic. This topic is throttled to low publish rate.
+```bash
+rosrun jsk_topic_tools lightweight_throttle ~input:=/camera/image_raw _update_rate:=1.0
+rosrun nodelet nodelet load jsk_topic_tools/LightweightThrottle <manager> ~input:=/camera/image_raw _update_rate:=1.0
+```
 
-## Publishing Topic
-- `~output` (`AnyMsg`):
+## Subscribed Topics
 
-  Throttled topic.
-  Publish rate of throttled topic is configurable by setting `~update_rate` parameter.
+* `~input` (any type): the topic to throttle.
 
-## Parameter
-- `~update_rate` (Double, default: `1.0`):
+## Published Topics
 
-  Publish rate of throttled message [Hz]. This parameter is updated only on launching this nodelet.
+* `~output` (the same type as `~input`): the throttled topic.
+
+## Parameters
+
+* `~update_rate` (`double`, default: `1.0`): publishing rate [Hz]. It is read only at the start.
+
+## Sample
+
+`launch/nodelet_sample.launch` (with `openni_launch`).

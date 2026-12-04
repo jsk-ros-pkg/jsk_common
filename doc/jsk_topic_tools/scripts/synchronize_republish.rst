@@ -1,48 +1,59 @@
+========================
 synchronize_republish.py
 ========================
 
+Supports: ROS 1
 
-What is this?
--------------
+Description
+-----------
 
+Republishes multiple topics with exact or approximate synchronization.
 
-Node to republish multiple topics with exact/approximate synchronization.
+Usage
+-----
 
+.. code-block:: bash
 
-Subscribing Topics
-------------------
+  rosrun jsk_topic_tools synchronize_republish.py _topics:="[/image, /camera_info]" _approximate_sync:=true
 
-This is assigned by ``~topics`` rosparam.
-
-
-Publishing Topics
+Subscribed Topics
 -----------------
+
+* ``~topics``
+
+Published Topics
+----------------
 
 * ``~pub_{0>2}``
 
-  ``{0>2}`` represents the index of the topic assigned by ``~topics`` rosparam,
-  for example ``~pub_00``, ``~pub_11``.
-
+  ``{0>2}`` is the index of the topic in ``~topics``, for example ``~pub_00``, ``~pub_01``.
 
 Parameters
 ----------
 
-* ``~topics`` (List of string, Required)
+* ``~topics`` (List of string, required)
 
   Topics to synchronize.
 
-* ``~approximate_sync`` (Bool, Default: ``false``)
+* ``~approximate_sync`` (Bool, default: ``false``)
 
-  If ``true``, approximate synchronization is used for synchoronizing assigned topics.
+  If ``true``, approximate synchronization is used.
 
-* ``~allow_headerless`` (Bool, Default: ``false``)
+* ``~allow_headerless`` (Bool, default: ``false``)
 
-  If ``true``, ``allow_headerless`` option of approximate synchronization is enabled.
+  If ``true``, the ``allow_headerless`` option of the approximate synchronization is enabled.
 
-* ``~queue_size`` (Integer, Default: ``100``)
+* ``~queue_size`` (Integer, default: ``100``)
 
   Queue length for subscribing topics.
 
-* ``~slop`` (Double, Default: ``0.1``)
+* ``~slop`` (Double, default: ``0.1``)
 
   Allowable misalignment time between the subscribing topics.
+
+Sample
+------
+
+.. code-block:: bash
+
+  roslaunch jsk_topic_tools sample_synchronize_republish.launch

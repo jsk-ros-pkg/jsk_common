@@ -1,8 +1,10 @@
 # rostopic_connection_list
 
+Supports: ROS 1
+
 ## Description
 
-Tool to check rostopic connection with different hosts.
+Lists the topic connections between hosts.
 
 ## Usage
 
@@ -25,7 +27,7 @@ optional arguments:
   --show-nodes          Show node names or not: (default: False)
 ```
 
-## Example
+## Sample
 
 ### Show all connection
 

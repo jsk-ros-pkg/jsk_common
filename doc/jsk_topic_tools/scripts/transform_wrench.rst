@@ -2,47 +2,47 @@
 transform_wrench.py
 ===================
 
+Supports: ROS 1
+
 .. image:: images/transform_wrench.jpg
 
+Description
+-----------
 
-What is this?
-=============
+Transforms a ``geometry_msgs/WrenchStamped`` into ``~target_frame_id``.
 
-Convert ``WrenchStamped`` topic with respect to ``~target_frame_id``.
+Usage
+-----
 
+.. code-block:: bash
 
-Subscribing Topics
-------------------
+  rosrun jsk_topic_tools transform_wrench.py ~input:=/wrench _target_frame_id:=base_link
 
-- ``~input`` (``geometry_msgs/WrenchStamped``)
-
-  Input wrench stamped message.
-
-
-Publishing Topics
+Subscribed Topics
 -----------------
 
-* ``~output``
+* ``~input`` (``geometry_msgs/WrenchStamped``)
 
-  Transformed ``WrenchStamped`` topic with respect to ``~target_frame_id``.
+Published Topics
+----------------
 
+* ``~output`` (``geometry_msgs/WrenchStamped``)
 
+  The wrench in ``~target_frame_id``.
 
 Parameters
 ----------
 
-- ``~target_frame_id`` (``String``, required)
+* ``~target_frame_id`` (String, required)
 
-  Reference frame of wrench.
+  Reference frame of the output wrench.
 
+* ``~duration_timeout`` (Float, default: ``0.05``)
 
-- ``~duration_timeout`` (``Float``, default: ``0.05``)
+  Timeout to look up the transform [s].
 
-  Duration of timeout for lookup transform.
-
-
-Example
--------
+Sample
+------
 
 .. code-block:: bash
 

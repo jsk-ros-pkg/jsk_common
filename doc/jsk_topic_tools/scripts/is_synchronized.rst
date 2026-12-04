@@ -2,11 +2,13 @@
 is_synchronized
 ===============
 
+Supports: ROS 1
+
 .. image:: images/is_synchronized.png
 
 
-What is this?
-=============
+Description
+-----------
 
 Tool to check if specified topics are 'synchronized' or not.
 'synchronized' means timestamps completely match with 'Exact' synchronization policy (default).
@@ -15,7 +17,7 @@ difference falls within 'slop' (default ``0.1`` seconds).
 
 
 Usage
-=====
+-----
 
 .. code-block:: bash
 
@@ -35,8 +37,8 @@ Usage
                           Flag to use approximate synchronization
     --slop SLOP           Allowed time delta in approximate synchronization
 
-Example
-=======
+Sample
+------
 
 .. code-block:: bash
 

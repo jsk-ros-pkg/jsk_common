@@ -1,9 +1,11 @@
 # ConnectionBasedTransport (Python)
 
+Supports: ROS 1
+
 ## Description
 
 This class is a base-class which can start subscribing topics if published topics are subscribed by the other node.
-This is abstruct class.
+This is an abstract class.
 
 Users inherit this class and define publisher by calling the `self.advertise` function.
 The return value of `self.advertise` is the `Publisher` class. User should execute publish in `callback` function.
@@ -17,66 +19,7 @@ Some users may execute`publish` at any time (eg `rospy.Timer`).
 In that case, by executing the `self.poke` function in the callback function, the state of `diagnostics` will be `OK` level without executing publish.
 
 
-## Parameter
-
-* `~always_subscribe` (Bool, default: `false`):
-
-  Subscribes topics even if there is no subscribers of advertised topics if `true`.
-
-* `~enable_vital_check` (Bool, default: `true`):
-
-  If this value is `true`, `/diagnostics` will be published and the status of whether the topic has been published will be output from this node.
-
-* `~vital_rate` (Double, default: `1.0`):
-
-  Rate to determine if the nodelet is in health.
-  If the rate that the callback functions is below this parameter, error messages are displayed on diagnostics.
-  This value is valid only if `~enable_vital_check` is `true`.
-
-* `/diagnostic_nodelet/use_warn` or `~use_warn` (Bool, default: `False`):
-
-  If this parameter is enabled, diagnostic messages on failure is displayed on `WARN` level instead of `ERROR` level.
-  `/diagnostic_nodelet/use_warn` affects every nodelets that inherits this class, but it still can be overriden for each nodelet by setting `~use_warn` parameter.
-
-## Publishing Topic
-
-* `/diagnostics` (`diagnostic_msgs.DiagnosticArray`):
-
-  Diagnostic messages. Required if `~enable_vital_check:=true`
-
-## How does it behaves?
-
-```bash
-# terminal 1:
-$ roslaunch jsk_topic_tools test_connection_based_transport.test
-
-# terminal 2:
-$ rostopic echo /simple_image_transport/output
-
-# terminal 3:
-$ rostopic info /simple_image_transport/output
-Type: sensor_msgs/Image
-
-Publishers:
- * /simple_image_transport (http://133.11.216.160:42481/)
-
-Subscribers:
-* /rostopic_137980_1496651422064 (http://133.11.216.160:38414/)
-
-# terminal 2:
-$ ^C  # cancel
-
-# terminal 3:
-$ rostopic info /simple_image_transport/output
-Type: sensor_msgs/Image
-
-Publishers:
- * /simple_image_transport (http://133.11.216.160:42481/)
-
-Subscribers: None
-```
-
-## How to use it?
+## Usage
 
 See `jsk_topic_tool/sample/simple_image_transport.py` to how to use it.
 
@@ -109,7 +52,68 @@ if __name__ == '__main__':
     rospy.spin()
 ```
 
-## Checking the node status by diagnostics
+## Published Topics
+
+* `/diagnostics` (`diagnostic_msgs.DiagnosticArray`):
+
+  Diagnostic messages. Required if `~enable_vital_check:=true`
+
+## Parameters
+
+* `~always_subscribe` (Bool, default: `false`):
+
+  Subscribes topics even if there is no subscribers of advertised topics if `true`.
+
+* `~enable_vital_check` (Bool, default: `true`):
+
+  If this value is `true`, `/diagnostics` will be published and the status of whether the topic has been published will be output from this node.
+
+* `~vital_rate` (Double, default: `1.0`):
+
+  Rate to determine if the nodelet is in health.
+  If the rate that the callback functions is below this parameter, error messages are displayed on diagnostics.
+  This value is valid only if `~enable_vital_check` is `true`.
+
+* `/diagnostic_nodelet/use_warn` or `~use_warn` (Bool, default: `False`):
+
+  If this parameter is enabled, diagnostic messages on failure is displayed on `WARN` level instead of `ERROR` level.
+  `/diagnostic_nodelet/use_warn` affects every nodelets that inherits this class, but it still can be overriden for each nodelet by setting `~use_warn` parameter.
+
+## Sample
+
+### How does it behave?
+
+```bash
+# terminal 1:
+$ roslaunch jsk_topic_tools test_connection_based_transport.test
+
+# terminal 2:
+$ rostopic echo /simple_image_transport/output
+
+# terminal 3:
+$ rostopic info /simple_image_transport/output
+Type: sensor_msgs/Image
+
+Publishers:
+ * /simple_image_transport (http://133.11.216.160:42481/)
+
+Subscribers:
+* /rostopic_137980_1496651422064 (http://133.11.216.160:38414/)
+
+# terminal 2:
+$ ^C  # cancel
+
+# terminal 3:
+$ rostopic info /simple_image_transport/output
+Type: sensor_msgs/Image
+
+Publishers:
+ * /simple_image_transport (http://133.11.216.160:42481/)
+
+Subscribers: None
+```
+
+### Checking the node status by diagnostics
 
 You can check diagnostics by setting `~enable_vital_check` to `true`.
 

@@ -2,65 +2,56 @@
 tf_to_transform.py
 ==================
 
+Supports: ROS 1
 
-What is this?
-=============
+Description
+-----------
 
-Specific TransformStamped publisher.
-You specify parent_frame_id and child_frame_id, and this node publish `geometry_msgs::TransformStamped`.
-You can define `--duration` (default=0.1).
-
-Difference from tf_to_pose.py
-=============================
-
-TransformStamped msg carries parent_frame_id and child_frame_id.
-Otherwise, PoseStamped msg only carries parent_frame_id.
+Publishes the transform between two frames as ``geometry_msgs/TransformStamped``.
+Unlike ``geometry_msgs/PoseStamped`` of `tf_to_pose.py <tf_to_pose.html>`_, it carries both the parent and the child frame ids.
 
 Usage
-=====
-
-Command Line
-------------
-
-.. code-block:: bash
-
-    $ rosrun jsk_topic_tools tf_to_transform.py -h
-    usage: tf_to_transform.py [-h] [--duration DURATION]
-                              [parent_frame_id] [child_frame_id]
-
-    positional arguments:
-      parent_frame_id       parent frame id
-      child_frame_id        child frame id
-
-    optional arguments:
-      -h, --help            show this help message and exit
-      --duration DURATION, -d DURATION
-                            Duration [s]: default=1.0
-
-
-Param
 -----
 
-* `~parent_frame_id` (String)
+.. code-block:: bash
 
-  Parent frame id
+  rosrun jsk_topic_tools tf_to_transform.py [--duration DURATION] [--rate RATE] [parent_frame_id] [child_frame_id]
 
-* `~child_frame_id` (String)
+Subscribed Topics
+-----------------
 
-  Child frame id
+* ``/tf`` (``tf2_msgs/TFMessage``)
 
-* `~duration` (Float, default=1.0)
+Published Topics
+----------------
 
-  Duration
+* ``~output`` (``geometry_msgs/TransformStamped``)
 
-Example
-=======
+Parameters
+----------
+
+The parameters are prioritized over the arguments.
+
+* ``~parent_frame_id``, ``~child_frame_id`` (String)
+
+  Parent and child frame ids.
+
+* ``~duration`` (Float, default: ``1.0``)
+
+  Timeout to resolve the transform [s].
+
+* ``~rate`` (Float, default: ``1.0``)
+
+  Publishing rate [Hz].
+
+Sample
+------
 
 .. code-block:: bash
 
-    $ rosrun jsk_topic_tools transform_publisher.py /base /right_gripper_vacuum_pad_base -d 2.0
+    $ rosrun jsk_topic_tools tf_to_transform.py /base /right_gripper_vacuum_pad_base -d 2.0
 
-    $ rostopic echo /transform_publisher/output
+    $ rostopic echo /tf_to_transform/output
     header:
       seq: 1
       stamp:

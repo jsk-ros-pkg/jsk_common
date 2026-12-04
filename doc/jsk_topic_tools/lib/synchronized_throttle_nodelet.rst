@@ -1,16 +1,35 @@
-============================
-SynchronizedThrottle Nodelet
-============================
+====================
+SynchronizedThrottle
+====================
+
+Supports: ROS 1
 
 .. image:: images/synchronized_throttle.svg
 
 Description
-===========
+-----------
 
-This is a nodelet for throttling like ``topic_tools/throttle``, but throttled topics are synchronized.
-Unlike ``topic_tools/throttle``, this nodelet accepts parameters to specify input topics and rate for throttling.
+Throttles several topics like ``topic_tools/throttle``, but the throttled topics are synchronized.
+Unlike ``topic_tools/throttle``, it takes the input topics and the rate as parameters.
 
+Usage
+-----
 
+It runs as a nodelet, ``jsk_topic_tools/SynchronizedThrottle``, or as a standalone executable, ``synchronized_throttle``.
+
+.. code-block:: bash
+
+  rosrun jsk_topic_tools synchronized_throttle _topics:="[/image, /camera_info]" _update_rate:=1.0
+
+Subscribed Topics
+-----------------
+
+- ``~topics``
+
+Published Topics
+----------------
+
+- ``<topic>/<~suffix>`` for each of ``~topics``, e.g. ``/image/throttled``.
 
 Parameters
 ----------
@@ -44,7 +63,6 @@ Parameters
 
   Use approximate synchronization policy if enabled, otherwise messages are published only when they are strictly synchronized.
 
-- ``queue_size`` (``Int``, default: ``100``)
+- ``~queue_size`` (``Int``, default: ``100``)
 
   Size of subscription queue.
-

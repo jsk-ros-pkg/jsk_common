@@ -1,22 +1,24 @@
 # DiagnosticNodelet (C++)
 
+Supports: ROS 1
+
 ## Description
 
-This class is a subclass of [`ConnectionBasedNodelet`](connection_based_nodelet.html).
+This class is a subclass of [`ConnectionBasedNodelet`](connection_based_nodelet.md).
 Instances of this class can publish diagnostics messages.
-This is an abstruct class.
+This is an abstract class.
 
-## Note
+## Usage
 
 Each subclass of this class is required to call `vital_checker_->poke()` on all callback functions so that this class can check the health of the functionality of the nodelet.
 
-## Publishing Topic
+## Published Topics
 
-- `~diagnostics` (`diagnostic_msgs::DiagnosticArray`):
+- `/diagnostics` (`diagnostic_msgs/DiagnosticArray`):
 
     Diagnostic messages
 
-## Parameter
+## Parameters
 - `~vital_rate` (Double, default: `1.0`):
 
     Rate to determine if the nodelet is in health.
@@ -26,3 +28,7 @@ Each subclass of this class is required to call `vital_checker_->poke()` on all 
 
     If this parameter is enabled, diagnostic messages on failure is displayed on `WARN` level instead of `ERROR` level.
     `/diagnostic_nodelet/use_warn` affects every nodelets that inherits this class, but it still can be overriden for each nodelet by setting `~use_warn` parameter.
+
+## Sample
+
+[VitalCheckerNodelet](../lib/vital_checker_nodelet.md) (`src/vital_checker_nodelet.cpp`).

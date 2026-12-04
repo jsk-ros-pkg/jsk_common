@@ -1,17 +1,27 @@
+===============
 boolean_node.py
 ===============
 
+Supports: ROS 1
 
-What is this?
--------------
+
+Description
+-----------
 
 A node that takes bool values and returns the results of the boolean operation such as ``or``, ``and``, ``not`` and ``xor``.
 
 For example, this node can be used to merge the results of a node that outputs whether the robot is speaking in English or Japanese.
 
 
-Subscribing Topics
-------------------
+Usage
+-----
+
+.. code-block:: bash
+
+  rosrun jsk_topic_tools boolean_node.py ~input1:=/robotsound/is_speaking ~input2:=/robotsound_jp/is_speaking
+
+Subscribed Topics
+-----------------
 
 Input is prepared for the ``~number_of_input``. A number suffix is added to the ``~input``.
 The suffixes start with ``1``. If ``~number_of_input`` equals 2, subscribing topic names are ``~input1`` and ``~input2``.
@@ -22,8 +32,8 @@ In the case of ``not`` operation, only ``~input1`` is subscribed.
   input value.
 
 
-Publishing Topics
------------------
+Published Topics
+----------------
 
 * ``~output/or`` (``std_msgs/Bool``)
 
@@ -95,8 +105,8 @@ Parameters
   Number of input. ``~number_of_input`` should be greater than 0.
 
 
-Example
--------
+Sample
+------
 
 .. code-block:: bash
 
