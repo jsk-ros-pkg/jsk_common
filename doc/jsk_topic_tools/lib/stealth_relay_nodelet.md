@@ -29,7 +29,7 @@ rosrun nodelet nodelet load jsk_topic_tools/StealthRelay <manager> ~input:=/came
 ## Parameters
 
 * `~monitor_topic` (`string`, default: `~input`): the topic whose subscribers are counted.
-* `~monitor_rate` (`double`, default: `1.0`): rate of checking the subscribers of `~monitor_topic` [Hz].
+* `~monitor_rate` (`double`, default: `1.0`): period of checking the subscribers of `~monitor_topic` [s] (despite the name, not a rate).
 * `~enable_monitor` (`bool`, default: `true`): if `false`, it behaves as `Relay`.
 * `~queue_size` (`int`, default: `1`): queue size of `~input`.
 * `~use_multithread_callback` (`bool`, default: `true`): uses the multi-threaded node handle.
