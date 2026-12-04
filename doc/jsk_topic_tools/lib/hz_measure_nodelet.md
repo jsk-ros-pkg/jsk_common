@@ -27,9 +27,9 @@ rosrun nodelet nodelet load jsk_topic_tools/HzMeasure <manager> ~input:=/camera/
 
 ## Parameters
 
-One of `~measure_time` and `~message_num` is required; if both are set, `~measure_time` is used.
+If both `~measure_time` and `~message_num` are set, `~measure_time` is used.
 
-* `~measure_time` (`double`): computes the rate from the number of messages in this time [s].
+* `~measure_time` (`double`, default: `1.0` if `~message_num` is not set): computes the rate from the number of messages in this time [s].
 * `~message_num` (`int`): computes the rate from the arrival times of this number of messages.
 * `~warning_hz` (`double`, default: `-1`): the rate below which the diagnostics fail.
 * `~use_warn` (`bool`, default: `false`): reports the failure at the `WARN` level instead of `ERROR`.
