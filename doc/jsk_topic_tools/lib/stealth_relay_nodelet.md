@@ -1,40 +1,35 @@
 # StealthRelay
 
-`jsk_topic_tools/StealthRelay` is a node/nodelet that subscribes to `~input` topic and republishes all incoming data to `~output` topic like `topic_tools/Relay` but only if `~monitor_topic` topic is subscribed by any other nodes.
+Supports: ROS 1
 
-When `~input` and `~monitor_topic` topic name point to the same topic, it looks that this node subscribes `~input` topic only when other nodes also subscribes it, which is equivalent to subscribing without incrementing subscription counter.
-`~monitor_topic` can be set by rosparam and is set to `~input` by default.
+## Description
 
-## Subscribing Topics
+Relays `~input` to `~output` like `topic_tools/relay`, but only while `~monitor_topic` is subscribed by other nodes.
 
-* `~input` (`AnyMsg`)
+When `~input` and `~monitor_topic` are the same topic (the default), it looks as if this node subscribes `~input`
+only while other nodes subscribe it, i.e. without counting its own subscription.
 
-  Incoming topic to be relayed
+## Usage
 
-## Publishing Topics
+It runs as a nodelet, `jsk_topic_tools/StealthRelay`, or as a standalone executable, `stealth_relay`.
 
-* `~output` (`AnyMsg`, same type as `~input`)
+```bash
+rosrun jsk_topic_tools stealth_relay ~input:=/camera/image_raw ~output:=/camera/image_raw/relay
+rosrun nodelet nodelet load jsk_topic_tools/StealthRelay <manager> ~input:=/camera/image_raw ~output:=/camera/image_raw/relay
+```
 
-  Outgoing topic to publish on
+## Subscribed Topics
+
+* `~input` (any type)
+
+## Published Topics
+
+* `~output` (the same type as `~input`)
 
 ## Parameters
 
-* `~use_multithread_callback` (`bool`, default: `True`)
-
-    If `true`, initialize `NodeHandle` with multi threading.
-
-* `~queue_size` (`int`, default: `1`)
-
-    Queue size for subscription of the incoming topic.
-
-* `~enable_monitor` (`bool`, default: `True`)
-
-    If enabled, monitoring feature is enabled, otherwise this nodelet behaves as same as `Relay` nodelet.
-
-* `~monitor_topic` (`string`, default: `~input`)
-
-    Topic name to monitor.
-
-* `~monitor_rate` (`double`, default: `1.0`)
-
-    Desired monitoring rate of subscribing messages of `~monitor_topic`.
+* `~monitor_topic` (`string`, default: `~input`): the topic whose subscribers are counted.
+* `~monitor_rate` (`double`, default: `1.0`): period of checking the subscribers of `~monitor_topic` [s] (despite the name, not a rate).
+* `~enable_monitor` (`bool`, default: `true`): if `false`, it behaves as `Relay`.
+* `~queue_size` (`int`, default: `1`): queue size of `~input`.
+* `~use_multithread_callback` (`bool`, default: `true`): uses the multi-threaded node handle.

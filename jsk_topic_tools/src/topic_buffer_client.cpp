@@ -139,7 +139,7 @@ int main(int argc, char **argv)
       ROS_INFO("use periodic rate = %f", periodic_rate);
     }
 
-    bool latched;
+    bool latched = false;
     if (nh.hasParam("latched")) {
       nh.param ("latched", latched, false);
       if(latched) {

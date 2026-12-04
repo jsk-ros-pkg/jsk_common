@@ -1,54 +1,49 @@
 # Passthrough
 
-`jsk_topic_tools/Passthrough` is a node/nodelet to relay topics only for specified duration. You can use the service call to turn relay on and off. By default, the topic relay is turned off.
+Supports: ROS 1
 
-## Subscribing Topics
+## Description
 
-* `~input` (`AnyMsg`)
+Relays `~input` to `~output` only for a given duration, started and stopped by services.
+It does not relay until requested.
 
-  Incoming topic to be relayed
+## Usage
 
-## Publishing Topics
+It runs as a nodelet, `jsk_topic_tools/Passthrough`, or as a standalone executable, `passthrough`.
 
-* `~output` (`AnyMsg`, same type as `~input`)
+```bash
+rosrun jsk_topic_tools passthrough ~input:=/chatter ~output:=/chatter_passed
+rosrun nodelet nodelet load jsk_topic_tools/Passthrough <manager> ~input:=/chatter ~output:=/chatter_passed
+```
 
-  Outgoing topic to publish on
+## Subscribed Topics
+
+* `~input` (any type)
+
+## Published Topics
+
+* `~output` (the same type as `~input`)
 
 ## Services
 
-* `~request` (`std_srvs/Empty`)
-
-  Start topic relay
-
-* `~stop` (`std_srvs/Empty`)
-
-  Stop topic relay
-
-* `~request_duration` (`jsk_topic_tools/PassthroughDuration`)
-
-  Perform topic relay for a specified duration. Duration 0 means infinite relay.
+* `~request` (`std_srvs/Empty`): starts relaying for `~default_duration`.
+* `~stop` (`std_srvs/Empty`): stops relaying.
+* `~request_duration` (`jsk_topic_tools/PassthroughDuration`): starts relaying for the given duration; `0` relays forever.
 
 ## Parameters
 
-* `~default_duration` (`double`, default: `10.0`)
+* `~default_duration` (`double`, default: `10.0`): duration of `~request` [s]; `0` relays forever.
 
-  Duration [s] to relay the topic. Duration 0 means infinite relay.
+## Sample
 
-## Usage
-```
+```bash
 # Terminal 1
-$ roslaunch jsk_topic_tools passthrough_sample.launch
-
+roslaunch jsk_topic_tools passthrough_sample.launch
 # Terminal 2
-$ rostopic pub /input std_msgs/String "data: 'hello'" -r10
-
+rostopic pub /input std_msgs/String "data: 'hello'" -r10
 # Terminal 3
-$ rostopic echo /input
-
+rostopic echo /output
 # Terminal 4
-$ rostopic echo /output
-
-# Terminal 5
-$ rosservice call /passthrough_sample/request
-$ rosservice call /passthrough_sample/stop
+rosservice call /passthrough_sample/request
+rosservice call /passthrough_sample/stop
 ```

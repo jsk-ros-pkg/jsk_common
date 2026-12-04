@@ -45,6 +45,11 @@ namespace jsk_topic_tools
   {
     advertised_ = false;
     pnh_ = getPrivateNodeHandle();
+    XmlRpc::XmlRpcValue topics;
+    if (pnh_.getParam("topics", topics) && topics.getType() == XmlRpc::XmlRpcValue::TypeString) {
+      NODELET_FATAL("~topics should be a list, not a string; _topics:= of rosrun sets a string, so set it by rosparam or in a launch file");
+      return;
+    }
     readVectorParameter(pnh_, "topics", topics_);
     if (topics_.size() < 1) {
       NODELET_FATAL("need to specify at least one topic in ~topics");

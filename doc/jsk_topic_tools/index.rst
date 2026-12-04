@@ -7,7 +7,14 @@ This package includes several useful library for ROS software.
 .. toctree::
    :glob:
    :maxdepth: 1
-   :caption: library
+   :caption: nodes
+
+   ./nodes/*
+
+.. toctree::
+   :glob:
+   :maxdepth: 1
+   :caption: nodelets
 
    ./lib/*
 
@@ -21,7 +28,7 @@ This package includes several useful library for ROS software.
 .. toctree::
    :glob:
    :maxdepth: 1
-   :caption: class
+   :caption: base classes
 
    ./class/*
 

@@ -10,7 +10,7 @@ if ros.ROS_VERSION == 1:
 
 def expr_eval(expr, modules):
     def eval_fn(topic, m, t):
-        return eval(expr, modules, {'m': m})
+        return eval(expr, modules, {'m': m, 'topic': topic, 't': t})
     return eval_fn
 
 

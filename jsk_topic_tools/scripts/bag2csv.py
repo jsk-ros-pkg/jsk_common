@@ -6,7 +6,6 @@ import rospy
 import rosbag
 
 from optparse import OptionParser
-import StringIO
 from datetime import datetime
 import uuid
 
@@ -22,7 +21,7 @@ def message_to_csv(stream, msg, flatten=False):
             message_to_csv(stream, val, flatten)
     except:
         msg_str = str(msg)
-        if msg_str.find(",") is not -1:
+        if msg_str.find(",") != -1:
             if flatten:
                 msg_str = msg_str.strip("(")
                 msg_str = msg_str.strip(")")
@@ -123,5 +122,7 @@ if __name__ == '__main__':
     if len(args) != 1:
         parser.print_help()
         exit(0)
+    if not options.output_file_format:
+        parser.error("-O (--output) is required, e.g. -O bag%t.csv")
 
     bag_to_csv(options, args)

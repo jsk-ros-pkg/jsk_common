@@ -94,6 +94,13 @@ void SynchronizedThrottle::onInit()
 #endif
   srv_->setCallback(f);
 
+  XmlRpc::XmlRpcValue topics;
+  if (pnh_->getParam("topics", topics) && topics.getType() == XmlRpc::XmlRpcValue::TypeString)
+  {
+    NODELET_FATAL("~topics should be a list, not a string; _topics:= of rosrun sets a string, so set it by rosparam or in a launch file");
+    return;
+  }
+
   // message_filter supports 2~8 input topics
   if (n_topics > MAX_SYNC_NUM)
   {

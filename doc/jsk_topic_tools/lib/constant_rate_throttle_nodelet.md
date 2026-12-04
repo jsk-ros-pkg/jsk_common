@@ -1,26 +1,38 @@
-# constant_rate_throttle_nodelet
+# ConstantRateThrottle
+
+Supports: ROS 1
 
 ![images/lightweight_throttle_nodelet_diagram.svg](images/lightweight_throttle_nodelet_diagram.svg)
 
 ## Description
 
-This nodelet provides function like `lightweight_throttle_nodelet`, but support accurate publish rate.
+Like [LightweightThrottle](lightweight_throttle_nodelet.md), but publishes at an accurate constant rate.
+If `~update_rate` is higher than the rate of the input, it publishes the buffered message again.
 
-The rate of throttled message is configurable by passing `~update rate` parameter on launching this nodelet.
+## Usage
 
-## Subscribing Topic
-- `~input` (`AnyMsg`):
+It runs as a nodelet, `jsk_topic_tools/ConstantRateThrottle`, or as a standalone executable, `constant_rate_throttle`.
 
-  Input topic. This topic is throttled to low publish rate.
+```bash
+rosrun jsk_topic_tools constant_rate_throttle ~input:=/camera/image_raw _update_rate:=1.0
+rosrun nodelet nodelet load jsk_topic_tools/ConstantRateThrottle <manager> ~input:=/camera/image_raw _update_rate:=1.0
+```
 
-## Publishing Topic
-- `~output` (`AnyMsg`):
+## Subscribed Topics
 
-  Throttled topic.
-  Publish rate of throttled topic is configurable by setting `~update_rate` parameter.
-  If `~update_rate` is higher than input topic rate, published message is used from buffer.
+* `~input` (any type): the topic to throttle.
 
-## Parameter
-- `~update_rate` (Double, default: `1.0`):
+## Published Topics
 
-  Publish rate of throttled message [Hz]. This parameter is updated only on launching this nodelet.
+* `~output` (the same type as `~input`): the throttled topic.
+
+## Parameters
+
+* `~update_rate` (`double`, default: `1.0`): publishing rate [Hz]. It can be changed by `dynamic_reconfigure`.
+* `~duration_message_valid` (`double`, default: `1.0`): does not publish the buffered message older than this [s].
+
+## Sample
+
+```bash
+roslaunch jsk_topic_tools sample_constant_rate_nodelet.launch
+```

@@ -2,8 +2,10 @@
 standalone_complexed_nodelet
 ============================
 
-Why needed?
-===========
+Supports: ROS 1
+
+Description
+-----------
 
 nodelet is a good framework to decrease overhead of network
 communication between ROS nodes.
@@ -43,9 +45,15 @@ the feature from our experiences.
 We recommend to use ``standalone_complexed_nodelet`` instead of normal
 ``nodelet``.
 
+Usage
+-----
 
-APIs
-====
+.. code-block:: bash
+
+  rosrun jsk_topic_tools standalone_complexed_nodelet __name:=manager
+
+Parameters
+----------
 
 ``standalone_complexed_nodelet`` read definition of nodelet classes from
 ros parameter. The parameter are ``~nodelets``, ``~nodelets_0``, ...,
@@ -74,6 +82,11 @@ nodelet definition should follow next format:
         remappings:
         ...
 
-Examples
-========
+Sample
+------
+
+.. code-block:: bash
+
+  roslaunch jsk_topic_tools standalone_complexed_nodelet_sample.launch
+
 - `simple.launch <https://github.com/jsk-ros-pkg/jsk_common/blob/master/jsk_topic_tools/sample/standalone_complexed_nodelet/simple.launch>`_

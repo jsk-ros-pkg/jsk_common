@@ -63,6 +63,11 @@ namespace jsk_topic_tools
         average_message_num_ = 10;
       }
     }
+    else {
+      NODELET_WARN("Neither ~measure_time nor ~message_num is given. Set ~measure_time to 1.0.");
+      measure_time_ = 1.0;
+      average_message_num_ = -1;
+    }
     if (!pnh_.getParam("warning_hz", warning_hz_)) {
       warning_hz_ = -1;
     }
