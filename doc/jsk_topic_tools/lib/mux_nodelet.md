@@ -11,9 +11,12 @@ Unlike `topic_tools/mux`, it subscribes only the selected topic.
 
 It runs as a nodelet, `jsk_topic_tools/MUX`, or as a standalone executable, `mux`.
 
+`~topics` is a list, which `_topics:=` of `rosrun` cannot set (it sets a string); set it by `rosparam` or in a launch file.
+
 ```bash
-rosrun jsk_topic_tools mux _topics:="[/image_a, /image_b]"
-rosrun nodelet nodelet load jsk_topic_tools/MUX <manager> _topics:="[/image_a, /image_b]"
+rosparam set /mux/topics "[/image_a, /image_b]"
+rosrun jsk_topic_tools mux __name:=mux
+rosrun nodelet nodelet load jsk_topic_tools/MUX <manager> __name:=mux
 ```
 
 ## Subscribed Topics

@@ -17,9 +17,12 @@ Usage
 
 It runs as a nodelet, ``jsk_topic_tools/SynchronizedThrottle``, or as a standalone executable, ``synchronized_throttle``.
 
+``~topics`` is a list, which ``_topics:=`` of ``rosrun`` cannot set (it sets a string); set it by ``rosparam`` or in a launch file.
+
 .. code-block:: bash
 
-  rosrun jsk_topic_tools synchronized_throttle _topics:="[/image, /camera_info]" _update_rate:=1.0
+  rosparam set /synchronized_throttle/topics "[/image, /camera_info]"
+  rosrun jsk_topic_tools synchronized_throttle __name:=synchronized_throttle _update_rate:=1.0
 
 Subscribed Topics
 -----------------
