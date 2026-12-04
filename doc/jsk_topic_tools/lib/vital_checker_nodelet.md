@@ -28,8 +28,7 @@ rosrun nodelet nodelet load jsk_topic_tools/VitalCheckerNodelet <manager> ~input
 
 * `~title` (`string`, required): the name in the diagnostics.
 * `~vital_rate` (`double`, default: `1.0`): the minimum rate of `~input` to be alive [Hz].
-
-`~use_warn` of [DiagnosticNodelet](../class/diagnostic_nodelet.md) has no effect: `VitalCheckerNodelet` always reports the failure at the `ERROR` level.
+* `~use_warn` (`bool`, default: `false`): reports the failure at the `WARN` level instead of `ERROR`.
 
 ## Sample
 

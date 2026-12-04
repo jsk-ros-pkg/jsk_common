@@ -81,7 +81,7 @@ namespace jsk_topic_tools
     }
     else {
       addDiagnosticErrorSummary(
-        title_, vital_checker_, stat);
+        title_, vital_checker_, stat, diagnostic_error_level_);
     }
   }
 }
