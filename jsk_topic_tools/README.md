@@ -8,11 +8,11 @@ only while their outputs are subscribed.
 
 ### topic_buffer_server / topic_buffer_client (ROS 1)
 
-Buffer topics over a slow network: the client on the remote PC republishes the topics of the server on the robot with the `_buffered` suffix, and the network carries each message only when it is updated. [doc](../doc/jsk_topic_tools/nodes/topic_buffer.md)
+Buffer topics over a slow network: the client on the remote PC republishes the topics of the server on the robot with the `_buffered` suffix, and the network carries the messages only at a low rate, on the requests of the client or periodically. [doc](../doc/jsk_topic_tools/nodes/topic_buffer.md)
 
 ### transform_merger (ROS 1 / ROS 2)
 
-Publishes the latest transform of each child frame of `/tf` together on `/tf_merged` at a low rate. [doc](../doc/jsk_topic_tools/nodes/transform_merger.md)
+Publishes the transforms of `/tf` received in each period together on `/tf_merged` at a low rate. [doc](../doc/jsk_topic_tools/nodes/transform_merger.md)
 
 ### filtered_relay.py (ROS 1 / ROS 2)
 

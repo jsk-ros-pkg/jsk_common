@@ -6,8 +6,9 @@ Supports: ROS 1
 
 Buffer topics over a slow network.
 `topic_buffer_server` runs on the robot and `topic_buffer_client` on the remote PC.
-The client keeps republishing the latest messages locally, so that the network carries each message only when it is updated:
-the client requests the updates from the server periodically (`~update_rate`), or the server publishes them periodically (`~periodic_rate`).
+The client keeps republishing the latest messages locally at a high rate, while the network carries the messages only at a low rate:
+the server sends its latest message of each topic when the client requests it (every `~update_rate`), or periodically (`~periodic_rate`),
+whether or not the message has changed.
 
 ## Usage
 
