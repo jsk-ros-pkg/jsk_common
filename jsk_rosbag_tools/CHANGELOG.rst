@@ -2,8 +2,8 @@
 Changelog for package jsk_rosbag_tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-06)
+------------------
 * Merge pull request #1845 from k-okada/image-view2-rolling-node-interfaces
   image_view2 for rolling, and the ROS 2 CI on jazzy, kilted, lyrical and rolling
 * jsk_rosbag_tools: ndarray.tobytes() for the compressed images, as numpy >= 2.3 has no tostring()

@@ -2,8 +2,8 @@
 Changelog for package jsk_ros1_ros2_compat
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-06)
+------------------
 * Merge pull request #1845 from k-okada/image-view2-rolling-node-interfaces
   image_view2 for rolling, and the ROS 2 CI on jazzy, kilted, lyrical and rolling
 * jsk_ros1_ros2_compat: depend on rosbag2_storage_sqlite3, which rosbag2_py of kilted does not bring

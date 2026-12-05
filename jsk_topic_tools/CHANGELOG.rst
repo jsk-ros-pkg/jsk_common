@@ -2,8 +2,8 @@
 Changelog for package jsk_topic_tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-06)
+------------------
 * Merge pull request #1852 from k-okada/rolling-testing
 * jsk_topic_tools: transform_merger spins an executor, as the free rclcpp::spin_some() is gone on rolling
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

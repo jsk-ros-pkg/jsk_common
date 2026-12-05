@@ -2,8 +2,8 @@
 Changelog for package dynamic_tf_publisher
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-06)
+------------------
 * Merge pull request #1844 from k-okada/readme-update
 * dynamic_tf_publisher: README of the nodes, their ROS 1 / ROS 2 support and the usage
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

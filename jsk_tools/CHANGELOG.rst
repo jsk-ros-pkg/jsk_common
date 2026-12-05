@@ -2,8 +2,8 @@
 Changelog for package jsk_tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-06)
+------------------
 * Merge pull request #1844 from k-okada/readme-update
 * jsk_tools/README.md: audible_warning.py does not speak on ROS 2
   On ROS 2, audible_warning.py creates no /robotsound client, as there is no sound_play of

@@ -2,8 +2,8 @@
 Changelog for package image_view2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-06)
+------------------
 * Merge pull request #1847 from k-okada/image-view2-ros2-sample
   image_view2: add a ROS 2 sample
 * image_view2: run the sample launch test in a namespace of its own
