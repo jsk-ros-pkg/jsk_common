@@ -96,6 +96,9 @@ int main(int argc, char** argv)
   // structures; ignore_tf_vec stays empty (nothing filtered) here.
 
 #if ROS_VERSION_MAJOR != 1
+  // an executor, as the free rclcpp::spin_some() is gone on rolling
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(node);
   while (rclcpp::ok())
 #else
   while (ros::ok())
@@ -116,7 +119,7 @@ int main(int argc, char** argv)
       tf_map.clear();
       rate.sleep();
 #if ROS_VERSION_MAJOR != 1
-      rclcpp::spin_some(node);
+      executor.spin_some();
 #else
       ros::spinOnce();
 #endif
