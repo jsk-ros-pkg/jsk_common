@@ -2,6 +2,13 @@
 Changelog for package audio_video_recorder
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request #1844 from k-okada/readme-update
+* audio_video_recorder: README of the nodes, their ROS 1 / ROS 2 support and the usage
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kei Okada
+
 3.0.5 (2026-11-10)
 ------------------
 * Merge pull request #1841 from k-okada/rosdistro-55117-review

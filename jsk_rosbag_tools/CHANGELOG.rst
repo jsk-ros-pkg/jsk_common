@@ -2,6 +2,23 @@
 Changelog for package jsk_rosbag_tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request #1845 from k-okada/image-view2-rolling-node-interfaces
+  image_view2 for rolling, and the ROS 2 CI on jazzy, kilted, lyrical and rolling
+* jsk_rosbag_tools: ndarray.tobytes() for the compressed images, as numpy >= 2.3 has no tostring()
+  compress_img_msg()/compress_depth_msg() of cv.py called
+  ndarray.tostring(), which was removed in numpy 2.3 (lyrical and rolling),
+  so test_jsk_rosbag_tools_ros2.py::test_compress failed with
+  AttributeError. Use tobytes(), falling back to tostring() on numpy < 1.9
+  (indigo) which has no tobytes(), as jsk_topic_tools/array_to_heatmap.py
+  does.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1844 from k-okada/readme-update
+* jsk_rosbag_tools: README of the nodes, their ROS 1 / ROS 2 support and the usage
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kei Okada
+
 3.0.5 (2026-11-10)
 ------------------
 * Merge pull request #1841 from k-okada/rosdistro-55117-review

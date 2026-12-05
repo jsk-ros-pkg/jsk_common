@@ -2,6 +2,92 @@
 Changelog for package jsk_topic_tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request #1852 from k-okada/rolling-testing
+* jsk_topic_tools: transform_merger spins an executor, as the free rclcpp::spin_some() is gone on rolling
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1851 from k-okada/ros-wiki-migration-jsk_topic_tools
+  jsk_topic_tools: migrate the wiki documentation (#1850), a doc page of each tool
+* jsk_topic_tools/scripts/filtered_relay.py: give topic and t to ~filter
+  Its document and boolean_node.py (jsk_topic_tools.eval_utils) give
+  topic and t to the expression, but filtered_relay.py gave only m.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: MUX and SynchronizedThrottle: tell that ~topics is a string
+  _topics:= of rosrun sets a string, which they read as no topics.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: VitalCheckerNodelet: report at the WARN level with ~use_warn
+  It did not pass the error level of DiagnosticNodelet to
+  addDiagnosticErrorSummary(), which reported at the ERROR level.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: topic_buffer_client: ~latched defaults to false
+  It was left uninitialized when ~latched was not set.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: HzMeasure warns and measures in 1 s without ~measure_time and ~message_num
+  They were left uninitialized.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools/scripts/bag2csv.py: run on Python 3, an error without -O
+  - Drop the unused import StringIO, which does not exist on Python 3,
+  and replace 'is not -1' with '!= -1' (SyntaxWarning on Python 3).
+  - Without -O, it failed on the first message with an AttributeError;
+  tell that -O is required instead.  The example is bag%t.csv, since %t
+  of /chatter is -chatter.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: topic_buffer sends the messages on requests or periodically, changed or not
+  The server publishes its latest message on each request and periodic
+  tick without checking whether it changed (pointed out by Copilot).
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools/README.md: drop the link to the Sphinx index, invite ROS 2 requests
+  The index.rst of doc/jsk_topic_tools is for the Sphinx documentation and
+  not readable on GitHub; each section links to the page of its tool.
+  Note that the ROS 2 support is in progress, and invite issues and pull
+  requests for it.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools/README.md: a short section of each tool with a link to its page
+  Move the usage, topics, parameters and samples of each tool to its page
+  in doc/jsk_topic_tools, and keep a short description of it in the README,
+  under Nodes and scripts, Nodelets and Base classes.  The table of the
+  ROS 1 / ROS 2 support is at the end.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools/README.md: a section of each tool under USAGE
+  Following the USAGE section of the wiki, describe each tool in a
+  section of its own: what it does, how to run it, its topics,
+  services, parameters and samples, checked against the sources and
+  the reference pages in doc/jsk_topic_tools.  This replaces the
+  lists of nodelets and scripts, and the Usage and Launch files
+  sections, whose contents are now in the sections of the tools.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools/README.md: merge the wiki contents into the existing sections
+  Merge the ROS API of topic_buffer_server / topic_buffer_client from the
+  wiki into a section of the README, checked against the sources:
+  the parameters (~periodic_rate, ~topics, ~update_rate, ~fixed_rate,
+  ~use_service, ~latched, all periods in seconds) and the ~update topic.
+  Drop the rest of the wiki contents: transform_merger is already
+  described, tf_buffer\_*_sample.launch do not exist (tf_buffer\_*.launch
+  do), the wiki repeated the topic_buffer_server heading for the client,
+  and specific_transform_publisher / subscriber are not built.  The
+  links to docs.ros.org/en/rolling for tf/msg/tfMessage and
+  jsk_topic_tools/srv/* do not exist either.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Append jsk_topic_tools README.md migrated from wiki.ros.org
+  This content was automatically converted from the ROS Wiki page
+  https://wiki.ros.org/jsk_topic_tools (source: pages/jsk_topic_tools/revisions/00000013) into GitHub Markdown format.
+* Merge pull request #1844 from k-okada/readme-update
+* jsk_topic_tools/README.md: the subscription of StealthRelay, and ~output and ~selected of MUX
+  StealthRelay subscribes ~input by a normal subscriber, visible to the graph and to the lazy
+  publishers; it counts the subscribers of ~monitor_topic without itself. MUX relays the
+  selected topic to ~output, and ~selected is the name of the selected topic (std_msgs/String).
+  Pointed out by the review of Copilot.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: README, quote the private remaps of ROS 2
+  An unquoted -r ~/input:=/chatter is expanded by the shell to -r $HOME/input:=/chatter,
+  which ROS 2 cannot parse ("Couldn't parse remap rule"); quote it, as checked with
+  filtered_relay.py on jazzy.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_topic_tools: README of the nodes, their ROS 1 / ROS 2 support and the usage
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kei Okada, Tully Foote
+
 3.0.5 (2026-11-10)
 ------------------
 * Merge pull request #1841 from k-okada/rosdistro-55117-review

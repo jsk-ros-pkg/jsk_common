@@ -2,6 +2,99 @@
 Changelog for package image_view2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request #1847 from k-okada/image-view2-ros2-sample
+  image_view2: add a ROS 2 sample
+* image_view2: run the sample launch test in a namespace of its own
+  So that it does not receive the 320x240 images of the rectangle launch
+  test when the two run at the same time in one ROS domain.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2: README: how to run the ROS 2 sample
+  The README said there are no launch files on ROS 2. It now shows
+  `ros2 launch image_view2 sample_image_view2.launch.xml` in the ROS 1 /
+  ROS 2 section and the Sample section, what the sample publishes, its
+  arguments, how to add one's own ImageMarker2 with `ros2 topic pub`, and
+  where the sample image comes from and its license.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2: test the ROS 2 sample with launch_testing
+  sample_image_view2.launch.xml is run with gui:=false and the test checks
+  that /camera/image/marked is published at the size of the sample image
+  with the green shelf outline of publish_sample_image.py drawn on it, so
+  that the sample, the ImageMarker2 subscription and the marker drawing of
+  image_view2 on ROS 2 are kept working. It needs no display.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2: add a ROS 2 sample, sample_image_view2.launch.xml
+  On ROS 2 image_view2 had no launch file to try it: one had to start an
+  image publisher and image_view2 by hand, and nothing published
+  ImageMarker2, so the drawing of image_view2 was not seen.
+  ros2 launch image_view2 sample_image_view2.launch.xml
+  runs sample/publish_sample_image.py, which publishes
+  sample/kiva_pod_image_color.jpg on /camera/image (with a pinhole
+  /camera/camera_info) and 2D ImageMarker2s (line strip, polygon, points,
+  text and a moving circle) on /image_marker, and image_view2 showing it
+  in a window (gui:=false for none) and publishing /camera/image/marked.
+  publish_sample_image.py is ROS 2 only (the ROS 1 samples use
+  publish_lena.py): rclpy sets the byte constants of ImageMarker2 as
+  bytes, so they are converted to int for the int32 type/action fields.
+  The markers that do not change are sent once a second, not on every
+  image, since image_view2 redraws and publishes marked on every marker.
+  Only the ROS 2 install is added in CMakeLists.txt; the ROS 1 \*.launch in
+  sample/ are not installed on ROS 2. ros2 launch finds the launch file in
+  share/image_view2/sample, so it is not copied to launch/.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2: add a small sample image of a shelf
+  image_view2 has no image to try it on ROS 2: the ROS 1 sample uses
+  scipy's ascent() (gone from scipy.misc in recent scipy), and
+  jsk_rqt_plugins' kiva_pod_image_color.jpg, used by its ImageView2Plugin
+  sample, is not installed on ROS 2. This is that image, resized from
+  1920x1080 to 640x360 (67 KB), so that a sample of image_view2 (and the
+  rqt plugin) can use it from image_view2's share directory.
+  The image is jsk_visualization/jsk_rqt_plugins/sample/kiva_pod_image_color.jpg
+  (added by Yuto Uchimi in jsk-ros-pkg/jsk_visualization@ad89ecc, a photo of
+  the JSK lab), distributed under the same BSD license as jsk-ros-pkg.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1845 from k-okada/image-view2-rolling-node-interfaces
+  image_view2 for rolling, and the ROS 2 CI on jazzy, kilted, lyrical and rolling
+* image_view2: release ROS1_ROS2_COMPAT::g_node with the view, not to crash at shutdown
+  The constructor sets the global ROS1_ROS2_COMPAT::g_node (for ROS_INFO()
+  and ros::param::param() of jsk_ros1_ros2_compat) to the node, so the node
+  outlived main() and was destroyed by the exit handlers, after the global
+  objects of the middleware. Destroying its services there crashed in
+  DomainParticipantImpl::unregister_type() of Fast DDS (SIGSEGV, or SIGABRT),
+  on every distribution, and test_rectangle_mouse_event_launch_test.py
+  failed with exit code -11. Reset g_node in the destructor of ImageView2 so
+  that the node is destroyed at the end of main().
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2: the node, not its pointer, for image_transport and tf2_ros of rolling
+  The binary job of rolling on Ubuntu 26.04 failed to compile image_view2.cpp: image_transport
+  and tf2_ros of rolling take the node interfaces of the node (rclcpp::node_interfaces::
+  NodeInterfaces), and not rclcpp::Node::SharedPtr or rclcpp::Node \*:
+  error: cannot bind non-const lvalue reference of type 'rclcpp::Node\*&' to an rvalue ...
+  error: 'class std::shared_ptr<rclcpp::Node>' has no member named 'get_node_base_interface'
+  With image_transport/node_interfaces.hpp of the new API, ImageTransport, TransportHints and
+  TransformListener take \*node, as opencv_apps does; jazzy and kilted keep the pointer. Built in
+  ros:rolling-ros-base (resolute) and on jazzy.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1844 from k-okada/readme-update
+* image_view2: marked of ROS 2 under the image topic, as image/marked of ROS 1
+  On ROS 2, local_it was the image transport of the node, as ROS 2 image_transport has no
+  ImageTransport of a namespace (local_it(camera) of ROS 1), so marked was published in the
+  namespace of the node (e.g. /marked), not as image/marked of ROS 1 (ce1d34f documented it).
+  It is advertised by its full name under the image topic, and the README is back to
+  image/marked; rectangle_mouse_event_launch_test checks /camera/image/marked (it fails
+  without the change). The exit code -11 of image_view2 at the end of the test is of the code
+  before too.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2/README.md: marked of ROS 2 is in the namespace of the node
+  On ROS 2, local_it of image_view2.cpp is the image transport of the node, so marked is
+  published in the namespace of the node (e.g. /marked), not under the image topic as
+  image/marked of ROS 1. Pointed out by the review of Copilot.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* image_view2: README of the nodes, their ROS 1 / ROS 2 support and the usage
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kei Okada
+
 3.0.5 (2026-11-10)
 ------------------
 * Merge pull request #1841 from k-okada/rosdistro-55117-review

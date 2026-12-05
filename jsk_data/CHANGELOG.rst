@@ -2,6 +2,39 @@
 Changelog for package jsk_data
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request #1845 from k-okada/image-view2-rolling-node-interfaces
+  image_view2 for rolling, and the ROS 2 CI on jazzy, kilted, lyrical and rolling
+* jsk_data: data_collection_server.py takes messages while it waits for them in a service, and exits on shutdown
+  _save() of ~method:=request waits in the service callback until it has a
+  message received within ~slop of the request, but under ROS 2
+  - every callback was in the default MutuallyExclusiveCallbackGroup of the
+  node, so the MultiThreadedExecutor never ran the subscription callbacks
+  while the service callback waited, and no newer message ever came,
+  - the waiting loop sleeps with time.sleep(), which unlike rospy.sleep()
+  of ROS 1 does not end on shutdown, so the executor waited for that
+  callback forever and launch had to SIGKILL the node.
+  The launch test also stopped publishing /test_topic once it sent the
+  request, with the default ~slop of 0.1s, about its publishing period.
+  So whenever the last message was older than ~slop at the request, which
+  depends on the timing, the server never answered and was SIGKILLed
+  (test_save_request and test_exit_code failed); the ROS 2 CI of master
+  failed so now and then since dbc990a, while the same tree passed in
+  886c73e.
+  - the node is init_node(multi_threaded=True) of jsk_ros1_ros2_compat,
+  a ReentrantCallbackGroup for the callbacks (also of message_filters)
+  and a MultiThreadedExecutor, as rospy runs the callbacks concurrently
+  - _save() and wait_msgs_update() stop waiting on shutdown under ROS 2
+  - the test keeps publishing until the response, as rostopic pub -r 10 of
+  the ROS 1 data_collection_server.test, with ~slop:=1.0, as the default
+  0.1s is too tight for the delivery and the scheduling on CI
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1844 from k-okada/readme-update
+* jsk_data: README of the nodes, their ROS 1 / ROS 2 support and the usage
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kei Okada
+
 3.0.5 (2026-11-10)
 ------------------
 * Merge pull request #1841 from k-okada/rosdistro-55117-review

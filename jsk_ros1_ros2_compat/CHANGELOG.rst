@@ -2,6 +2,63 @@
 Changelog for package jsk_ros1_ros2_compat
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request #1845 from k-okada/image-view2-rolling-node-interfaces
+  image_view2 for rolling, and the ROS 2 CI on jazzy, kilted, lyrical and rolling
+* jsk_ros1_ros2_compat: depend on rosbag2_storage_sqlite3, which rosbag2_py of kilted does not bring
+  rosbag.py opens the bags with storage_id='sqlite3', and the plugin came
+  only as a dependency of rosbag2_py through
+  rosbag2_storage_default_plugins. ros-kilted-rosbag2-py does not depend on
+  it, so no storage plugin was installed on kilted and every bag test of
+  jsk_rosbag_tools failed with "Could not load/open plugin with storage id
+  'sqlite3'". Depend on the plugin rosbag.py uses.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_ros1_ros2_compat: logwarn by RcutilsLogger.warning(), as warn() is gone on lyrical and rolling
+  rclpy of lyrical and rolling removed RcutilsLogger.warn(), the deprecated
+  alias of warning(), so logwarn()/logwarn_once()/logwarn_throttle() of
+  rospy_rclpy_compat and logwarn() of log_utils raised AttributeError there
+  (test_rospy_rclpy_compat.py::test_logging and
+  ::test_log_once_and_throttle_per_call_site). warning() exists on every
+  ROS 2 distribution, so use it.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1844 from k-okada/readme-update
+* jsk_ros1_ros2_compat: README of the nodes, their ROS 1 / ROS 2 support and the usage
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Merge pull request #1843 from uamea/chore/custom_qos_support
+  Add support for custom QoS in create_subscription
+* test_qos_publisher_joins_later_ros2: wait for the best_available subscription too
+  The callbacks run on the executor thread of the test, so that the check of the
+  best_available subscription after waiting only for the default one could race its
+  callback; wait for both.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_ros1_ros2_compat: the default QoS of create_subscription BEST_EFFORT and VOLATILE
+  BEST_AVAILABLE takes the QoS of the publishers discovered when the subscription is
+  created, so that a best-effort (or volatile) publisher which joins after a reliable (or
+  transient-local) one is not read ("offering incompatible QoS"). The default of
+  create_subscription (qos=None) is now 'any': BEST_EFFORT and VOLATILE, which every
+  publisher is compatible with, whenever it joins; 'best_available' stays as an option.
+  qos is compared with the names only when it is a str, as QoSProfile.__eq_\_ of Humble
+  fails with a str.
+  test_qos_publisher_joins_later_ros2: a reliable publisher before the subscriptions and a
+  best-effort one after them; the default reads both.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* jsk_ros1_ros2_compat: create_subscription reads any publisher by default (qos)
+  create_subscription(..., qos=None) (ROS2; ignored by rospy):
+  - None, the default: 'best_available', or the transient-local QoS of latch=True as before.
+  - 'best_available': the reliability and the durability of the publishers
+  (BEST_AVAILABLE, Iron and later), or BEST_EFFORT and VOLATILE on Humble, so that
+  the subscription reads the topic whatever QoS its publishers use, e.g. the
+  best-effort topics of sensors, which the reliable QoS of a depth did not read.
+  - a QoSProfile or a depth: that QoS.
+  test_qos_ros2 checks that the default, 'best_available' and
+  qos_profile_sensor_data read a best-effort publisher, and a depth (reliable) does not.
+  Used by jsk-ros-pkg/jsk_3rdparty#586 (ros_speech_recognition subscribes the audio
+  topic for the self cancellation).
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* chore: custom qos support
+* Contributors: Kei Okada, uamea
+
 3.0.5 (2026-11-10)
 ------------------
 * Merge pull request #1841 from k-okada/rosdistro-55117-review
